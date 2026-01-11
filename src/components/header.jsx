@@ -26,7 +26,7 @@ const Header = ({ onAddClick }) => {
           C
         </div>
         <div className="flex flex-col">
-          <div className="text-lg font-bold text-gray-800 leading-none">CLO Assistant</div>
+          <div className="text-lg font-bold text-gray-800 leading-none">STYLEMATE</div>
           <p className="text-xs text-gray-400 leading-none">Hi! What can I do?</p>
         </div>
       </div>

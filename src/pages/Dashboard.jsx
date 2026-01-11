@@ -99,6 +99,10 @@ export default function VirtualClosetDashboard() {
   const totalItems = items.length;
   const totalFavorites = items.filter((i) => i.isFavorite).length;
 
+  // --- ECO STATS ---
+  const ecoItems = items.filter(i => i.isSustainable).length;
+  const ecoPercentage = totalItems > 0 ? Math.round((ecoItems / totalItems) * 100) : 0;
+
   // Style DNA colors
   const colorMap = {
     Black: "#000",
@@ -159,21 +163,15 @@ export default function VirtualClosetDashboard() {
         </h2>
 
         <p className="text-md text-white/90 mb-4 max-w-lg">
-          Your style is looking incredible! You’ve worn **{totalItems}** different
-          items this month.
+          Your style is looking incredible! You’ve worn <b>{totalItems}</b> different items this month.
         </p>
 
         <div className="mt-4 flex gap-3">
-          {/* UPDATED BUTTON — now goes to chat */}
           <button
             onClick={() => navigate("/chat")}
             className="bg-white text-rose-600 font-medium text-sm px-6 py-3 rounded-xl shadow-lg hover:bg-gray-100 transition"
           >
             Get Outfit Ideas
-          </button>
-
-          <button className="bg-white/30 text-white font-medium text-sm px-6 py-3 rounded-xl shadow-lg hover:bg-white/50 transition">
-            Plan Your Week
           </button>
         </div>
       </section>
@@ -289,15 +287,26 @@ export default function VirtualClosetDashboard() {
               </div>
             </button>
 
-            <button className="w-full p-3 rounded-xl bg-green-50 flex items-center gap-3 shadow-sm hover:bg-green-100 transition">
-              <MdEco className="text-green-600 text-lg" />
-              <div className="text-left">
-                <div className="font-semibold text-gray-700">Eco Challenge</div>
-                <div className="text-xs text-gray-500">
-                  Track your impact
+            {/* ECO CHALLENGE */}
+            <div className="w-full p-3 rounded-xl bg-green-50 flex flex-col gap-2 shadow-sm transition">
+              <div className="flex items-center gap-3">
+                <MdEco className="text-green-600 text-lg" />
+                <div className="text-left">
+                  <div className="font-semibold text-gray-700">Eco Challenge</div>
+                  <div className="text-xs text-gray-500">Track your impact</div>
                 </div>
               </div>
-            </button>
+              {/* Progress Bar */}
+              <div className="w-full h-2 bg-green-200 rounded-full mt-2 overflow-hidden">
+                <div
+                  className="h-2 bg-green-600"
+                  style={{ width: `${ecoPercentage}%` }}
+                ></div>
+              </div>
+              <div className="text-xs text-green-700 font-semibold mt-1">
+                {ecoItems}/{totalItems} items eco-friendly ({ecoPercentage}%)
+              </div>
+            </div>
           </div>
         </div>
       </section>
